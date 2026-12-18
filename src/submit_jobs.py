@@ -163,7 +163,7 @@ def submit_jobs(
     # or defaults. Then, perform the JDBC read of the job to extract data.
     # Finally, append the job to a list so we can use it later
     jobs = []
-    for job_name, job_definition in job_definitions.items():
+    for job_definition in job_definitions.values():
         table_name = job_definition.get("table_name")
         cur = job_definition.get("cur", DEFAULT_VAR_CUR)
         min_year = job_definition.get("min_year", DEFAULT_VAR_MIN_YEAR)
@@ -240,10 +240,8 @@ def submit_jobs(
     if new_local_files and run_glue_crawler:
         logger.info(f"Previously unseen files: {new_local_files}")
         logger.info(
-            (
-                f"{len(new_local_files)} previously unseen files uploaded "
-                "to S3, triggering Glue crawler"
-            )
+            f"{len(new_local_files)} previously unseen files uploaded "
+            "to S3, triggering Glue crawler"
         )
         aws.run_and_wait_for_crawler(crawler_name)
 
@@ -280,7 +278,7 @@ if __name__ == "__main__":
             run_glue_crawler=args.run_glue_crawler,
             upload_data=args.upload_data,
         )
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - Log failures before uploading logs.
         logger.error(e)
 
     if args.upload_logs:

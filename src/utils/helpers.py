@@ -130,7 +130,7 @@ def load_predicates(path: str) -> list[str]:
     """
     full_path = "/tmp/config" / Path(path)
     with open(full_path.resolve().as_posix(), mode="r") as file:
-        predicates = [line.strip() for line in file.readlines()]
+        predicates = [line.strip() for line in file]
 
     return predicates
 
@@ -153,6 +153,6 @@ def load_yaml(path: str, key: str):
 
 def strip_table_prefix(table_name: str) -> str:
     """Removes the schema prefix from a table name."""
-    if table_name.startswith("iasworld.") or table_name.startswith("ias."):
+    if table_name.startswith(("iasworld.", "ias.")):
         return table_name.split(".", 1)[1]
     return table_name

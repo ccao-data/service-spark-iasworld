@@ -228,10 +228,8 @@ class SparkJob:
             self.logger.info(f"Table {self.table_name} filter: {filter}")
         if self.schema_overrides:
             self.logger.info(
-                (
-                    f"Table {self.table_name} schema overrides: "
-                    + dict_to_schema(self.schema_overrides)
-                )
+                f"Table {self.table_name} schema overrides: "
+                + dict_to_schema(self.schema_overrides)
             )
 
         # Must use the JDBC read method here since the normal spark.read()
@@ -409,10 +407,8 @@ class SparkJob:
                 Delete={"Objects": delete_objects},
             )
             self.logger.info(
-                (
-                    f"Table {self.table_name} deleting files: "
-                    f"{', '.join(p.as_posix() for p in s3_files_to_delete)}"
-                )
+                f"Table {self.table_name} deleting files: "
+                f"{', '.join(p.as_posix() for p in s3_files_to_delete)}"
             )
 
         # List all files in the local table directory to S3
