@@ -64,19 +64,15 @@ class AWSClient:
                 break
             elif state == "RUNNING":
                 logger.info(
-                    (
-                        f"Crawler {crawler_name} is running: "
-                        f"{time_elapsed}s elapsed"
-                    )
+                    f"Crawler {crawler_name} is running: "
+                    f"{time_elapsed}s elapsed"
                 )
             time.sleep(time_increment)
             time_elapsed += time_increment
         if not job_complete:
             logger.warning(
-                (
-                    f"Crawler {crawler_name} was still running after the {timeout}s"
-                    f"timeout; continuing execution without confirming its status"
-                )
+                f"Crawler {crawler_name} was still running after the {timeout}s"
+                f"timeout; continuing execution without confirming its status"
             )
 
     def upload_logs_to_cloudwatch(
@@ -181,5 +177,5 @@ class AWSClient:
             os.remove(log_file_path)
             print(f"Successfully removed log file: {log_file_path}")
 
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 - Report any log upload failure.
             print(f"Failed to upload log file to CloudWatch: {e}")
